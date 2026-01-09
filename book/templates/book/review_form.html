@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Write a Review{% endblock %}
+{% block h1 %}Write a Review{% endblock %}
+{% block content %}
+  <form method="post" class="p-4 m-4 bg-light border border-success rounded form-group">
+  {% csrf_token %}
+  <label>
+    Target books
+  </label>
+  <input class="form-control" value="{{ book.title }}" readonly>
+  <label>
+    Title
+  </label>
+  <input class="form-control" name="title"> 
+  <label>
+    Main Text
+  </label>
+  <textarea class="form-control" name="text" rows="3"></textarea>
+  <label>
+    Number of Stars
+  </label>
+  <select class="form-control" name="rate">
+    <option value="0">0 (Lowest)</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3" selected>3 (Standard)</option>
+    <option value="4">4</option>
+    <option value="5">5 (highest)</option>
+  </select>
+  <input type="hidden" name='book' value="{{ book.id }}">
+  <button type="submit" class="btn btn-success mt-4">Post</button>
+ </form>
+{% endblock %}
+  

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block title %}book delete{% endblock%}
+
+{% block content %}
+  <from method='post'>
+    {% csrf_token %}
+    <button type='submit'>{{ object.title }}Delete</button>
+  </from>
+{% endblock %}

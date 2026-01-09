@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Make Account{% endblock %}
+{% block h1 %}Make Account{% endblock %}
+{% block content %}
+  <form method="post" class="p-4 m-4 bg-light border border-success rounded from-group">
+    {% csrf_token %}
+    <input type="text" name='username' class="form-control my-4" placeholder="User ID">
+    <input type="password" name='password1' class="form-control mt-4" placeholder="Password">
+    <input type="password" name='password2' class="form-control mt-4" placeholder="Check Password">
+    <small class="mb-2 d-block text-start">Password must be 8 words</small>
+    {% if form.errors %}
+      <span class="mb-2 small text-danger d-block text-start">Some words may not be available. Please check again.</span>
+    {% endif %}
+    <button type="submit" class="btn btn-success m-2">Make Account</button>
+    </form>
+{% endblock %}
+
